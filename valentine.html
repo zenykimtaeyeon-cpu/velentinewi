@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>Mi Valentine</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&display=swap" rel="stylesheet">
+
+<style>
+body{
+    margin:0;
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    background:linear-gradient(#14002e,#3a0070);
+    overflow:hidden;
+    font-family:'Great Vibes', cursive;
+    color:#4a2c00;
+}
+
+/* carta */
+.card{
+    background:#f5e6c8;
+    border:6px solid #caa45f;
+    border-radius:12px;
+    padding:50px;
+    text-align:center;
+    width:420px;
+    box-shadow:0 0 40px rgba(0,0,0,.5);
+    font-size:38px;
+    position:relative;
+    z-index:10;
+}
+
+button{
+    padding:12px 25px;
+    margin-top:20px;
+    font-size:22px;
+    border:none;
+    border-radius:10px;
+    cursor:pointer;
+}
+
+#yes{background:#c0392b;color:white;}
+#no{background:#555;color:white;position:absolute;}
+
+/* marcianitos */
+.alien{
+    position:fixed;
+    bottom:-40px;
+    font-size:28px;
+    animation:float 8s linear infinite;
+}
+
+@keyframes float{
+    0%{transform:translateY(0);}
+    100%{transform:translateY(-110vh);}
+}
+</style>
+</head>
+
+<body onclick="nextStep()">
+
+<div class="card" id="card">
+Dale clic a cualquier parte de la pantalla ✨
+</div>
+
+<script>
+let step=0;
+
+function nextStep(){
+step++;
+
+if(step==1){
+card.innerHTML="Quiero preguntarte algo...";
+}
+else if(step==2){
+card.innerHTML="¿Quieres ser mi Valentine? ❤️<br>\
+<button id='yes' onclick='yes()'>Sí</button>\
+<button id='no' onmouseover='moveNo()'>No</button>";
+}
+}
+
+function yes(){
+card.innerHTML="Sabía que dirías que sí 💖<br>Te amo ❤️";
+}
+
+function moveNo(){
+let btn=document.getElementById("no");
+btn.style.top=Math.random()*200+"px";
+btn.style.left=Math.random()*200+"px";
+}
+
+/* marcianitos flotando */
+setInterval(()=>{
+let a=document.createElement("div");
+a.className="alien";
+a.innerHTML="👽💖";
+a.style.left=Math.random()*100+"vw";
+document.body.appendChild(a);
+setTimeout(()=>a.remove(),8000);
+},700);
+</script>
+
+</body>
+</html>
